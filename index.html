@@ -24,38 +24,6 @@
       height: 100vh;
       overflow: hidden;
     }
-    .light-beam-container {
-      position: absolute;
-      width: 0;
-      height: 0;
-      pointer-events: none;
-      z-index: 10;
-      opacity: 0;
-      transition: opacity 0.3s ease-in-out;
-      will-change: transform, opacity;
-    }
-    .light-origin {
-      position: absolute;
-      width: 6px;
-      height: 6px;
-      background: white;
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      filter: blur(2px);
-      box-shadow: 0 0 20px 10px rgba(255, 255, 255, 0.7);
-      will-change: width, height, box-shadow;
-      transition: width 0.2s ease, height 0.2s ease;
-    }
-    .light-ray {
-      position: absolute;
-      height: 3px;
-      background: linear-gradient(90deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 100%);
-      transform-origin: left center;
-      transform: translateY(-50%);
-      filter: blur(2px);
-      will-change: width, height, opacity;
-      transition: height 0.2s ease;
-    }
     .header {
       width: 100%;
       display: flex;
@@ -69,7 +37,7 @@
       flex: 1;
     }
     .left-side {
-      width: 40%;
+      width: 50%;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -81,7 +49,8 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      perspective: 1000px;
+      perspective: 1200px;
+      padding-left: 40px;
     }
 
     h1 {
@@ -123,9 +92,10 @@
       width: 400px;
       height: 400px;
       transform-style: preserve-3d;
-      transform: rotateX(-20deg) rotateY(-20deg);
-      transition: transform 0.5s ease;
+      transform: rotateX(-15deg) rotateY(-15deg);
+      transition: transform 0.1s ease-out;
       cursor: grab;
+      user-select: none;
     }
     .cube:active {
       cursor: grabbing;
@@ -134,51 +104,145 @@
       position: absolute;
       width: 100%;
       height: 100%;
-      background: rgba(255, 255, 255, 0.1);
-      border: 2px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(255, 255, 255, 0.15);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 40px;
-      opacity: 0.7;
+      font-size: 36px;
+      font-weight: 500;
+      opacity: 0.8;
       transition: all 0.3s ease;
-      box-shadow: 0 0 20px rgba(255, 255, 255, 0.1) inset;
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.05) inset;
+      backdrop-filter: blur(10px);
     }
+
+    .cube-face:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.4);
+      opacity: 1;
+      box-shadow:
+        0 0 40px rgba(255, 255, 255, 0.2) inset,
+        0 0 20px rgba(255, 255, 255, 0.1);
+      transform: translateZ(5px);
+    }
+
+    .cube-face.active {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.6);
+      opacity: 1;
+      box-shadow:
+        0 0 50px rgba(255, 255, 255, 0.3) inset,
+        0 0 30px rgba(255, 255, 255, 0.2);
+      transform: translateZ(8px);
+    }
+
     .front {
       transform: translateZ(200px);
-      background: rgba(100, 100, 255, 0.2);
+      background: rgba(100, 150, 255, 0.1);
+      border-color: rgba(100, 150, 255, 0.3);
     }
+    .front:hover, .front.active {
+      background: rgba(100, 150, 255, 0.2);
+      border-color: rgba(100, 150, 255, 0.5);
+      box-shadow:
+        0 0 40px rgba(100, 150, 255, 0.3) inset,
+        0 0 20px rgba(100, 150, 255, 0.2);
+    }
+
     .back {
       transform: translateZ(-200px) rotateY(180deg);
-      background: rgba(255, 100, 100, 0.2);
+      background: rgba(255, 100, 120, 0.1);
+      border-color: rgba(255, 100, 120, 0.3);
     }
+    .back:hover, .back.active {
+      background: rgba(255, 100, 120, 0.2);
+      border-color: rgba(255, 100, 120, 0.5);
+      box-shadow:
+        0 0 40px rgba(255, 100, 120, 0.3) inset,
+        0 0 20px rgba(255, 100, 120, 0.2);
+    }
+
     .right {
       transform: translateX(200px) rotateY(90deg);
-      background: rgba(100, 255, 100, 0.2);
+      background: rgba(100, 255, 150, 0.1);
+      border-color: rgba(100, 255, 150, 0.3);
     }
+    .right:hover, .right.active {
+      background: rgba(100, 255, 150, 0.2);
+      border-color: rgba(100, 255, 150, 0.5);
+      box-shadow:
+        0 0 40px rgba(100, 255, 150, 0.3) inset,
+        0 0 20px rgba(100, 255, 150, 0.2);
+    }
+
     .left {
       transform: translateX(-200px) rotateY(-90deg);
-      background: rgba(255, 255, 100, 0.2);
+      background: rgba(255, 220, 100, 0.1);
+      border-color: rgba(255, 220, 100, 0.3);
     }
+    .left:hover, .left.active {
+      background: rgba(255, 220, 100, 0.2);
+      border-color: rgba(255, 220, 100, 0.5);
+      box-shadow:
+        0 0 40px rgba(255, 220, 100, 0.3) inset,
+        0 0 20px rgba(255, 220, 100, 0.2);
+    }
+
     .top {
       transform: translateY(-200px) rotateX(90deg);
-      background: rgba(100, 255, 255, 0.2);
+      background: rgba(100, 255, 255, 0.1);
+      border-color: rgba(100, 255, 255, 0.3);
     }
+    .top:hover, .top.active {
+      background: rgba(100, 255, 255, 0.2);
+      border-color: rgba(100, 255, 255, 0.5);
+      box-shadow:
+        0 0 40px rgba(100, 255, 255, 0.3) inset,
+        0 0 20px rgba(100, 255, 255, 0.2);
+    }
+
     .bottom {
       transform: translateY(200px) rotateX(-90deg);
-      background: rgba(255, 100, 255, 0.2);
+      background: rgba(255, 150, 255, 0.1);
+      border-color: rgba(255, 150, 255, 0.3);
+    }
+    .bottom:hover, .bottom.active {
+      background: rgba(255, 150, 255, 0.2);
+      border-color: rgba(255, 150, 255, 0.5);
+      box-shadow:
+        0 0 40px rgba(255, 150, 255, 0.3) inset,
+        0 0 20px rgba(255, 150, 255, 0.2);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .left-side, .right-side {
+        width: 100%;
+      }
+      .left-side {
+        padding: 20px;
+        text-align: center;
+      }
+      h1 {
+        font-size: 64px;
+        margin-top: 0;
+      }
+      .cube {
+        width: 300px;
+        height: 300px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="light-beam-container">
-    <div class="light-origin"></div>
-    <div class="light-ray"></div>
-  </div>
   <div class="header">
     <div class="links">
       <a href="mailto:olegrudenko033@gmail.com">email</a>
       <a href="https://t.me/smorsty" target="_blank">telegram</a>
+      <a href="https://www.linkedin.com/in/oleg-rudenko-baa617232/" target="_blank">linkedin</a>
       <a href="rudenko_oleg_CV.pdf" download>download CV (pdf)</a>
     </div>
   </div>
@@ -187,24 +251,23 @@
     <div class="left-side">
       <h1>Oleg Rudenko</h1>
       <h2></h2>
-      <!-- Hidden element to ensure light beam animation starts -->
-      <div id="start-animation" style="display: none;"></div>
     </div>
 
     <div class="right-side">
       <div class="cube">
         <div class="cube-face front">Golang</div>
         <div class="cube-face back">Python</div>
-        <div class="cube-face right">Docker</div>
+        <div class="cube-face right">Kubernetes</div>
         <div class="cube-face left">Kafka</div>
         <div class="cube-face top">DataBases</div>
         <div class="cube-face bottom">Cloud Billing</div>
       </div>
     </div>
   </div>
+
   <script>
     const el = document.querySelector('h2');
-    const txt = 'Software Engineer at Yandex Cloud Billing';
+    const txt = 'Senior Software Engineer at Yandex Cloud Billing';
     let i = 0;
     el.textContent = '';
     function type(){
@@ -220,207 +283,167 @@
     }
     setTimeout(type, 400);
 
-    // Cube animation
+    // Enhanced cube interaction
     const cube = document.querySelector('.cube');
-    const rightSide = document.querySelector('.right-side');
-    const lightBeamContainer = document.querySelector('.light-beam-container');
-    const lightOrigin = document.querySelector('.light-origin');
-    const lightRay = document.querySelector('.light-ray');
-    let mouseX = 0;
-    let mouseY = 0;
-    let targetRotationX = -20;
-    let targetRotationY = -20;
-    let currentRotationX = -20;
-    let currentRotationY = -20;
+    const faces = document.querySelectorAll('.cube-face');
+    let currentRotationX = -15;
+    let currentRotationY = -15;
+    let targetRotationX = -15;
+    let targetRotationY = -15;
     let isDragging = false;
     let previousMouseX = 0;
     let previousMouseY = 0;
     let autoRotate = true;
-    let windowHalfX = window.innerWidth / 2;
-    let windowHalfY = window.innerHeight / 2;
+    let velocity = { x: 0, y: 0 };
+    let dampening = 0.95;
 
-    // Mouse move event - subtle response to cursor position
-    document.addEventListener('mousemove', event => {
-      if (!isDragging) {
-        mouseX = (event.clientX - windowHalfX) / 100;
-        mouseY = (event.clientY - windowHalfY) / 100;
+    // Smooth mouse tracking for subtle movement when not dragging
+    document.addEventListener('mousemove', (event) => {
+      if (!isDragging && autoRotate) {
+        const mouseX = (event.clientX - window.innerWidth / 2) / window.innerWidth;
+        const mouseY = (event.clientY - window.innerHeight / 2) / window.innerHeight;
 
-        // Update cube only when mouse is not over the cube area
-        if (!rightSide.contains(event.target) || !rightSide.contains(document.activeElement)) {
-          targetRotationX = -mouseY - 20;
-          targetRotationY = mouseX - 20;
-        }
+        targetRotationY = -15 + mouseX * 10;
+        targetRotationX = -15 + mouseY * 10;
       }
-
-      // Update light beam position and angle
-      updateLightBeam(event);
-
-      // Add glow to the face closest to cursor
-      const faces = document.querySelectorAll('.cube-face');
-      faces.forEach(face => {
-        const rect = face.getBoundingClientRect();
-        const faceCenterX = rect.left + rect.width / 2;
-        const faceCenterY = rect.top + rect.height / 2;
-        const distance = Math.sqrt(
-          Math.pow(event.clientX - faceCenterX, 2) +
-          Math.pow(event.clientY - faceCenterY, 2)
-        );
-
-        // Make closest face more visible
-        const opacity = 1 - Math.min(distance / 1000, 0.5);
-        face.style.opacity = opacity;
-      });
     });
 
-    // Cube drag events
-    cube.addEventListener('mousedown', event => {
+    // Cube drag functionality
+    cube.addEventListener('mousedown', (event) => {
       isDragging = true;
       autoRotate = false;
       previousMouseX = event.clientX;
       previousMouseY = event.clientY;
+      velocity = { x: 0, y: 0 };
+
+      // Add active class to the face being interacted with
+      const target = event.target;
+      if (target.classList.contains('cube-face')) {
+        faces.forEach(face => face.classList.remove('active'));
+        target.classList.add('active');
+      }
+
       event.preventDefault();
     });
 
     document.addEventListener('mouseup', () => {
       isDragging = false;
-      setTimeout(() => {
-        autoRotate = true;
-      }, 2000); // Resume auto-rotation after 2 seconds
+      // Remove active class from all faces
+      faces.forEach(face => face.classList.remove('active'));
+
+      // Don't resume auto-rotation - keep the cube in the position where user left it
     });
 
-    document.addEventListener('mousemove', event => {
+    document.addEventListener('mousemove', (event) => {
       if (isDragging) {
         const deltaX = event.clientX - previousMouseX;
         const deltaY = event.clientY - previousMouseY;
 
-        targetRotationY += deltaX * 0.5;
-        targetRotationX -= deltaY * 0.5;
+        // Update velocity for momentum
+        velocity.x = deltaX * 0.3;
+        velocity.y = deltaY * 0.3;
+
+        targetRotationY += deltaX * 0.7;
+        targetRotationX -= deltaY * 0.7;
 
         previousMouseX = event.clientX;
         previousMouseY = event.clientY;
       }
     });
 
-    // Light beam effect
-    function updateLightBeam(event) {
-      const mouseX = event.clientX;
-      const mouseY = event.clientY;
+    // Touch support for mobile
+    cube.addEventListener('touchstart', (event) => {
+      const touch = event.touches[0];
+      isDragging = true;
+      autoRotate = false;
+      previousMouseX = touch.clientX;
+      previousMouseY = touch.clientY;
+      velocity = { x: 0, y: 0 };
+      event.preventDefault();
+    });
 
-      // Get cube position
-      const cubeRect = cube.getBoundingClientRect();
-      const cubeCenterX = cubeRect.left + cubeRect.width / 2;
-      const cubeCenterY = cubeRect.top + cubeRect.height / 2;
+    cube.addEventListener('touchmove', (event) => {
+      if (isDragging) {
+        const touch = event.touches[0];
+        const deltaX = touch.clientX - previousMouseX;
+        const deltaY = touch.clientY - previousMouseY;
 
-      // Calculate angle between cube and mouse
-      const dx = mouseX - cubeCenterX;
-      const dy = mouseY - cubeCenterY;
-      const distance = Math.sqrt(dx * dx + dy * dy);
-      const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+        velocity.x = deltaX * 0.3;
+        velocity.y = deltaY * 0.3;
 
-      // Position the beam container at the cube center
-      lightBeamContainer.style.left = cubeCenterX + 'px';
-      lightBeamContainer.style.top = cubeCenterY + 'px';
+        targetRotationY += deltaX * 0.7;
+        targetRotationX -= deltaY * 0.7;
 
-      // Set the ray length based on distance to mouse
-      const rayLength = Math.min(distance, 2000);
-      lightRay.style.width = rayLength + 'px';
+        previousMouseX = touch.clientX;
+        previousMouseY = touch.clientY;
+      }
+      event.preventDefault();
+    });
 
-      // Rotate the container to point to the mouse
-      lightBeamContainer.style.transform = `rotate(${angle}deg)`;
+    cube.addEventListener('touchend', () => {
+      isDragging = false;
+      // Don't resume auto-rotation for touch events either
+    });
 
-      // Calculate beam intensity based on distance and activity
-      const baseIntensity = isDragging ? 0.9 : 0.6;
-      const intensity = Math.max(0.2, Math.min(baseIntensity, 1 - distance / 2000));
-      lightBeamContainer.style.opacity = intensity;
-
-      // Add color variation with time
-      const time = Date.now();
-      // Change colors more dramatically when dragging
-      const speed = isDragging ? 30 : 50;
-      const hue = (time / speed) % 360;
-      const saturation = 70 + Math.sin(time / 500) * 10;
-      const lightness = isDragging ? 85 : 80;
-      const glowColor = `hsla(${hue}, ${saturation}%, ${lightness}%, ${intensity})`;
-
-      // Apply the glow effect
-      lightOrigin.style.boxShadow = `0 0 20px 10px ${glowColor}`;
-
-      // Set ray color to match origin
-      lightRay.style.background = `linear-gradient(90deg,
-        hsla(${hue}, ${saturation}%, ${lightness}%, ${intensity * 0.9}) 0%,
-        hsla(${hue}, ${saturation}%, ${lightness}%, 0) 100%)`;
-
-      // Make ray more visible when dragging
-      lightRay.style.opacity = isDragging ? 0.9 : 0.7;
-
-      // Add thickness variation to ray
-      const pulseSize = 2 + Math.sin(time / 200) * 1;
-      lightRay.style.height = `${pulseSize}px`;
-
-      // Add pulsating effect to the origin
-      const pulseOrigin = 6 + Math.sin(time / 300) * 2;
-      lightOrigin.style.width = `${pulseOrigin}px`;
-      lightOrigin.style.height = `${pulseOrigin}px`;
+    // Auto-rotation with gentle movement
+    function autoRotateFunction() {
+      if (autoRotate && !isDragging) {
+        const time = Date.now() * 0.0003;
+        targetRotationX = currentRotationX + Math.sin(time * 0.7) * 3;
+        targetRotationY = currentRotationY + Math.cos(time) * 3;
+      }
     }
 
-    // Animation loop with smooth transitions
-    function animateCube() {
-      // Auto-rotation when not interacting
-      if (autoRotate) {
-        const time = Date.now() * 0.0005;
-        targetRotationX = Math.sin(time) * 25 - 20;
-        targetRotationY = Math.cos(time) * 25 - 20;
+    // Animation loop with momentum
+    function animate() {
+      // Apply momentum when not dragging
+      if (!isDragging) {
+        targetRotationY += velocity.x;
+        targetRotationX += velocity.y;
+        velocity.x *= dampening;
+        velocity.y *= dampening;
       }
 
-      // Smooth transitions
-      currentRotationX += (targetRotationX - currentRotationX) * 0.05;
-      currentRotationY += (targetRotationY - currentRotationY) * 0.05;
+      // Auto-rotation only when enabled
+      if (autoRotate) {
+        autoRotateFunction();
+      }
 
+      // Smooth interpolation
+      const smoothing = isDragging ? 0.2 : 0.08;
+      currentRotationX += (targetRotationX - currentRotationX) * smoothing;
+      currentRotationY += (targetRotationY - currentRotationY) * smoothing;
+
+      // Apply rotation
       cube.style.transform = `rotateX(${currentRotationX}deg) rotateY(${currentRotationY}deg)`;
 
-      requestAnimationFrame(animateCube);
+      requestAnimationFrame(animate);
     }
 
-    // Function to animate the light beam when not moving mouse
-    function animateLightBeam() {
-      if (!isDragging && !document.hasFocus()) return;
+    // Face highlighting on hover
+    faces.forEach(face => {
+      face.addEventListener('mouseenter', () => {
+        if (!isDragging) {
+          face.style.transform = face.style.transform + ' translateZ(3px)';
+        }
+      });
 
-      // Create synthetic mouse event at a position that moves in a circle
-      const time = Date.now() * 0.001;
-      const radius = 300;
-      const centerX = window.innerWidth / 2;
-      const centerY = window.innerHeight / 2;
-
-      // Calculate position in a figure-8 pattern
-      const x = centerX + Math.sin(time) * radius;
-      const y = centerY + Math.sin(time * 0.7) * Math.cos(time * 0.5) * radius / 1.5;
-
-      const syntheticEvent = {
-        clientX: x,
-        clientY: y
-      };
-
-      updateLightBeam(syntheticEvent);
-      requestAnimationFrame(animateLightBeam);
-    }
-
-    // Start animations
-    animateCube();
-    animateLightBeam();
-
-    // Trigger the light beam on page load
-    window.addEventListener('load', () => {
-      // Create a starting event at the center of the screen
-      const startEvent = {
-        clientX: window.innerWidth / 2,
-        clientY: window.innerHeight / 2
-      };
-
-      updateLightBeam(startEvent);
-
-      // Make sure the beam is visible
-      lightBeamContainer.style.opacity = 0.7;
+      face.addEventListener('mouseleave', () => {
+        if (!face.classList.contains('active')) {
+          // Reset transform by removing the translateZ
+          const baseTransform = face.className.includes('front') ? 'translateZ(200px)' :
+                               face.className.includes('back') ? 'translateZ(-200px) rotateY(180deg)' :
+                               face.className.includes('right') ? 'translateX(200px) rotateY(90deg)' :
+                               face.className.includes('left') ? 'translateX(-200px) rotateY(-90deg)' :
+                               face.className.includes('top') ? 'translateY(-200px) rotateX(90deg)' :
+                               'translateY(200px) rotateX(-90deg)';
+          face.style.transform = baseTransform;
+        }
+      });
     });
+
+    // Start animation
+    animate();
   </script>
 </body>
 </html>

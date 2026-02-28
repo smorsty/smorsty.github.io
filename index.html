@@ -498,15 +498,26 @@
     let currentMetricSet = 0;
 
     function animateCounter(target) {
-      const increment = target / 100;
+      const duration = 1000; // ⏱️ SPEED: Fixed duration (1000ms = 1 second)
+      const startAmount = currentAmount;
+      const totalChange = target - startAmount;
+      const startTime = Date.now();
+
       const timer = setInterval(() => {
-        currentAmount += increment;
-        if (currentAmount >= target) {
+        const elapsed = Date.now() - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+
+        // Smooth easing curve
+        const easedProgress = progress * progress * (3 - 2 * progress);
+
+        currentAmount = startAmount + (totalChange * easedProgress);
+
+        if (progress >= 1) {
           currentAmount = target;
           clearInterval(timer);
         }
         moneyCounter.textContent = `$${currentAmount.toFixed(2)}`;
-      }, 15); // ⏱️ SPEED: Counter update interval (15ms = fast, 50ms = slower)
+      }, 16); // ⏱️ SPEED: 60fps updates (16ms)
     }
 
     function triggerPipelineFlow() {

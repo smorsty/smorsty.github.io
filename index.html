@@ -9,6 +9,12 @@
       --bg: #0f0f0f;
       --fg: #e9e9e9;
       --accent: #ffffff;
+      --description-offset: 112px; /* Default for most browsers */
+    }
+
+    /* Yandex Browser specific - detect by user agent via JavaScript */
+    .yandex-browser {
+      --description-offset: 80px;
     }
     * {
       margin: 0;
@@ -76,7 +82,7 @@
       opacity: 0.7;
       font-weight: 400;
       font-size: 22px;
-      margin-top: 90px;
+      margin-top: var(--description-offset, 80px);
       margin-bottom: 48px;
       max-width: 100%;
       line-height: 1.4;
@@ -455,6 +461,11 @@
     }
 
     setTimeout(typePosition, 400);
+
+    // Detect Yandex Browser and apply specific styles
+    if (navigator.userAgent.includes('YaBrowser')) {
+      document.documentElement.classList.add('yandex-browser');
+    }
 
     // Billing pipeline animation
     const pipelineStages = document.querySelectorAll('.pipeline-stage');

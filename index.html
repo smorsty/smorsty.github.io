@@ -276,44 +276,87 @@
 
 
     @media (max-width: 768px) {
+      body {
+        height: auto;
+        min-height: 100vh;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
       .container {
         flex-direction: column;
-      }
-      .left-side, .right-side {
-        width: 100%;
+        height: auto;
+        padding: 20px 0;
       }
       .left-side {
+        width: 100%;
         padding: 20px;
         text-align: center;
+        justify-content: flex-start;
+        padding-top: 40px;
+      }
+      .right-side {
+        width: 100%;
+        padding: 20px;
+        padding-left: 20px;
+        margin-top: 30px;
       }
       h1 {
-        font-size: 64px;
+        font-size: 48px;
         margin-top: 0;
+        margin-bottom: 12px;
       }
       h2 {
-        font-size: 28px;
+        font-size: 20px;
+        margin-bottom: 12px;
       }
       .description {
-        font-size: 18px;
+        font-size: 16px;
+        margin-top: 8px;
+        margin-bottom: 0;
       }
       .pipeline {
-        max-width: 350px;
-        height: 300px;
-        gap: 30px;
+        max-width: 100%;
+        width: 100%;
+        height: auto;
+        gap: 40px;
+        padding: 0 10px;
+      }
+      .metrics-input {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+      .metric-item {
+        font-size: 12px;
+        padding: 8px 12px;
+        min-width: 110px;
+        margin: 2px;
       }
       .processing-pipeline {
-        gap: 20px;
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
       }
       .pipeline-stage {
-        padding: 12px 16px;
+        padding: 10px 14px;
         font-size: 12px;
+        min-width: 70px;
+        text-align: center;
+      }
+      .pipeline-arrow {
+        font-size: 18px;
       }
       .invoice-output {
         padding: 16px 20px;
         font-size: 16px;
+        text-align: center;
       }
       .money-amount {
         font-size: 20px;
+      }
+      .flowing-dots {
+        display: none;
       }
     }
   </style>

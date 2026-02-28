@@ -58,18 +58,26 @@
       font-weight: 600;
       margin-bottom: 16px;
       transition: text-shadow 0.25s ease;
-      margin-top: -100px;
+      margin-top: -150px;
     }
     h1:hover {
       text-shadow: 0 0 12px rgba(255,255,255,0.7);
     }
     h2 {
-      opacity: 0.6;
-      font-weight: 400;
-      font-size: 32px;
-      margin-bottom: 48px;
+      opacity: 0.8;
+      font-weight: 500;
+      font-size: 36px;
+      margin-bottom: 16px;
       max-width: 100%;
       line-height: 1.3;
+    }
+    .description {
+      opacity: 0.7;
+      font-weight: 400;
+      font-size: 22px;
+      margin-bottom: 48px;
+      max-width: 100%;
+      line-line: 1.4;
     }
     .links {
       display: flex;
@@ -87,133 +95,183 @@
       text-decoration: underline;
       transform: translateY(-5px);
     }
-    .cube {
-      position: relative;
-      width: 400px;
-      height: 400px;
-      transform-style: preserve-3d;
-      transform: rotateX(-15deg) rotateY(-15deg);
-      transition: transform 0.1s ease-out;
-      cursor: grab;
-      user-select: none;
-    }
-    .cube:active {
-      cursor: grabbing;
-    }
-    .cube-face {
-      position: absolute;
+    .pipeline {
       width: 100%;
-      height: 100%;
-      background: rgba(255, 255, 255, 0.08);
-      border: 2px solid rgba(255, 255, 255, 0.15);
+      max-width: 600px;
+      height: 400px;
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 36px;
-      font-weight: 500;
-      opacity: 0.8;
+      flex-direction: column;
+      gap: 60px;
+    }
+
+    .metrics-input {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      opacity: 0;
+      animation: fadeIn 0.5s ease forwards 1s;
+    }
+
+    .metric-item {
+      background: rgba(100, 150, 255, 0.1);
+      border: 1px solid rgba(100, 150, 255, 0.3);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-family: 'Courier New', monospace;
+      color: rgba(255, 255, 255, 0.9);
+      min-width: 160px;
       transition: all 0.3s ease;
-      box-shadow: 0 0 30px rgba(255, 255, 255, 0.05) inset;
       backdrop-filter: blur(10px);
     }
 
-    .cube-face:hover {
-      background: rgba(255, 255, 255, 0.15);
-      border-color: rgba(255, 255, 255, 0.4);
-      opacity: 1;
-      box-shadow:
-        0 0 40px rgba(255, 255, 255, 0.2) inset,
-        0 0 20px rgba(255, 255, 255, 0.1);
-      transform: translateZ(5px);
-    }
-
-    .cube-face.active {
-      background: rgba(255, 255, 255, 0.2);
-      border-color: rgba(255, 255, 255, 0.6);
-      opacity: 1;
-      box-shadow:
-        0 0 50px rgba(255, 255, 255, 0.3) inset,
-        0 0 30px rgba(255, 255, 255, 0.2);
-      transform: translateZ(8px);
-    }
-
-    .front {
-      transform: translateZ(200px);
-      background: rgba(100, 150, 255, 0.1);
-      border-color: rgba(100, 150, 255, 0.3);
-    }
-    .front:hover, .front.active {
+    .metric-item:hover {
       background: rgba(100, 150, 255, 0.2);
       border-color: rgba(100, 150, 255, 0.5);
-      box-shadow:
-        0 0 40px rgba(100, 150, 255, 0.3) inset,
-        0 0 20px rgba(100, 150, 255, 0.2);
+      box-shadow: 0 0 20px rgba(100, 150, 255, 0.2);
     }
 
-    .back {
-      transform: translateZ(-200px) rotateY(180deg);
-      background: rgba(255, 100, 120, 0.1);
-      border-color: rgba(255, 100, 120, 0.3);
-    }
-    .back:hover, .back.active {
-      background: rgba(255, 100, 120, 0.2);
-      border-color: rgba(255, 100, 120, 0.5);
-      box-shadow:
-        0 0 40px rgba(255, 100, 120, 0.3) inset,
-        0 0 20px rgba(255, 100, 120, 0.2);
+    .processing-pipeline {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      opacity: 0;
+      animation: fadeIn 0.5s ease forwards 2s;
     }
 
-    .right {
-      transform: translateX(200px) rotateY(90deg);
-      background: rgba(100, 255, 150, 0.1);
-      border-color: rgba(100, 255, 150, 0.3);
-    }
-    .right:hover, .right.active {
-      background: rgba(100, 255, 150, 0.2);
-      border-color: rgba(100, 255, 150, 0.5);
-      box-shadow:
-        0 0 40px rgba(100, 255, 150, 0.3) inset,
-        0 0 20px rgba(100, 255, 150, 0.2);
-    }
-
-    .left {
-      transform: translateX(-200px) rotateY(-90deg);
-      background: rgba(255, 220, 100, 0.1);
-      border-color: rgba(255, 220, 100, 0.3);
-    }
-    .left:hover, .left.active {
-      background: rgba(255, 220, 100, 0.2);
-      border-color: rgba(255, 220, 100, 0.5);
-      box-shadow:
-        0 0 40px rgba(255, 220, 100, 0.3) inset,
-        0 0 20px rgba(255, 220, 100, 0.2);
+    .pipeline-stage {
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
     }
 
-    .top {
-      transform: translateY(-200px) rotateX(90deg);
-      background: rgba(100, 255, 255, 0.1);
-      border-color: rgba(100, 255, 255, 0.3);
-    }
-    .top:hover, .top.active {
-      background: rgba(100, 255, 255, 0.2);
-      border-color: rgba(100, 255, 255, 0.5);
-      box-shadow:
-        0 0 40px rgba(100, 255, 255, 0.3) inset,
-        0 0 20px rgba(100, 255, 255, 0.2);
+    .pipeline-stage:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.4);
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
     }
 
-    .bottom {
-      transform: translateY(200px) rotateX(-90deg);
-      background: rgba(255, 150, 255, 0.1);
-      border-color: rgba(255, 150, 255, 0.3);
+    .pipeline-stage.active {
+      background: rgba(100, 255, 150, 0.15);
+      border-color: rgba(100, 255, 150, 0.4);
+      box-shadow: 0 0 30px rgba(100, 255, 150, 0.2);
     }
-    .bottom:hover, .bottom.active {
-      background: rgba(255, 150, 255, 0.2);
-      border-color: rgba(255, 150, 255, 0.5);
-      box-shadow:
-        0 0 40px rgba(255, 150, 255, 0.3) inset,
-        0 0 20px rgba(255, 150, 255, 0.2);
+
+    .pipeline-stage::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.8s ease;
     }
+
+    .pipeline-stage.processing::before {
+      left: 100%;
+    }
+
+    .pipeline-arrow {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 24px;
+      animation: pulse 2s infinite;
+    }
+
+    .invoice-output {
+      background: rgba(100, 255, 100, 0.1);
+      border: 2px solid rgba(100, 255, 100, 0.3);
+      border-radius: 12px;
+      padding: 20px 24px;
+      font-size: 18px;
+      font-weight: 600;
+      color: rgba(100, 255, 100, 1);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      animation: fadeIn 0.5s ease forwards 4s, glow 2s infinite 4.5s;
+      box-shadow: 0 0 30px rgba(100, 255, 100, 0.1);
+    }
+
+    .money-amount {
+      font-size: 24px;
+      font-weight: 700;
+      color: #00ff88;
+      text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    }
+
+    .flowing-dots {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      overflow: hidden;
+      opacity: 0;
+      animation: fadeIn 0.3s ease forwards 2.5s;
+    }
+
+    .dot {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: rgba(100, 150, 255, 0.8);
+      border-radius: 50%;
+      top: -2px;
+      box-shadow: 0 0 10px rgba(100, 150, 255, 0.6);
+      animation: flowRight 3s linear infinite;
+    }
+
+    .dot:nth-child(2) { animation-delay: 0.5s; }
+    .dot:nth-child(3) { animation-delay: 1s; }
+    .dot:nth-child(4) { animation-delay: 1.5s; }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    @keyframes flowRight {
+      0% {
+        left: -10px;
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        left: calc(100% + 10px);
+        opacity: 0;
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes glow {
+      0%, 100% {
+        box-shadow: 0 0 30px rgba(100, 255, 100, 0.1);
+      }
+      50% {
+        box-shadow: 0 0 40px rgba(100, 255, 100, 0.3);
+      }
+    }
+
+
 
     @media (max-width: 768px) {
       .container {
@@ -230,9 +288,30 @@
         font-size: 64px;
         margin-top: 0;
       }
-      .cube {
-        width: 300px;
+      h2 {
+        font-size: 28px;
+      }
+      .description {
+        font-size: 18px;
+      }
+      .pipeline {
+        max-width: 350px;
         height: 300px;
+        gap: 30px;
+      }
+      .processing-pipeline {
+        gap: 20px;
+      }
+      .pipeline-stage {
+        padding: 12px 16px;
+        font-size: 12px;
+      }
+      .invoice-output {
+        padding: 16px 20px;
+        font-size: 16px;
+      }
+      .money-amount {
+        font-size: 20px;
       }
     }
   </style>
@@ -251,199 +330,225 @@
     <div class="left-side">
       <h1>Oleg Rudenko</h1>
       <h2></h2>
+      <p class="description"></p>
     </div>
 
     <div class="right-side">
-      <div class="cube">
-        <div class="cube-face front">Golang</div>
-        <div class="cube-face back">Python</div>
-        <div class="cube-face right">Kubernetes</div>
-        <div class="cube-face left">Kafka</div>
-        <div class="cube-face top">DataBases</div>
-        <div class="cube-face bottom">Cloud Billing</div>
+      <div class="pipeline">
+        <div class="metrics-input">
+          <div class="metric-item" data-metric="cpu">CPU: 2.4 cores</div>
+          <div class="metric-item" data-metric="api">API calls: 1,247</div>
+          <div class="metric-item" data-metric="storage">Storage: 4.2GB</div>
+        </div>
+
+        <div class="processing-pipeline">
+          <div class="pipeline-stage" data-stage="collect">Collect</div>
+          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-stage" data-stage="aggregate">Aggregate</div>
+          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-stage" data-stage="process">Process</div>
+          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-stage" data-stage="bill">Bill</div>
+        </div>
+
+        <div class="flowing-dots">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+
+        <div class="invoice-output">
+          Invoice: <span class="money-amount" id="money-counter">$0.00</span>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    const el = document.querySelector('h2');
-    const txt = 'Senior Software Engineer at Yandex Cloud Billing';
+    const positionEl = document.querySelector('h2');
+    const descriptionEl = document.querySelector('.description');
+    const positionTxt = 'Senior Software Engineer at Yandex Cloud';
+    const descriptionTxt = 'Building backend systems that process event streams and calculate billing';
+
     let i = 0;
-    el.textContent = '';
-    function type(){
-      if(i < txt.length){
-        if(txt.charAt(i) === '\n') {
-          el.innerHTML += '<br>';
-        } else {
-          el.textContent += txt.charAt(i);
-        }
+    let currentSpeed = 55; // ⏱️ SPEED: Initial typing speed (55ms)
+    positionEl.textContent = '';
+    descriptionEl.textContent = '';
+
+    function typePosition(){
+      if(i < positionTxt.length){
+        positionEl.textContent += positionTxt.charAt(i);
         i++;
-        setTimeout(type, 55);
-      }
-    }
-    setTimeout(type, 400);
 
-    // Enhanced cube interaction
-    const cube = document.querySelector('.cube');
-    const faces = document.querySelectorAll('.cube-face');
-    let currentRotationX = -15;
-    let currentRotationY = -15;
-    let targetRotationX = -15;
-    let targetRotationY = -15;
-    let isDragging = false;
-    let previousMouseX = 0;
-    let previousMouseY = 0;
-    let autoRotate = true;
-    let velocity = { x: 0, y: 0 };
-    let dampening = 0.95;
+        // Speed up after each word (space character)
+        if(positionTxt.charAt(i-1) === ' ') {
+          currentSpeed = Math.max(15, currentSpeed * 0.95); // ⏱️ SPEED: Accelerate by 10%, min 15ms
+        }
 
-    // Smooth mouse tracking for subtle movement when not dragging
-    document.addEventListener('mousemove', (event) => {
-      if (!isDragging && autoRotate) {
-        const mouseX = (event.clientX - window.innerWidth / 2) / window.innerWidth;
-        const mouseY = (event.clientY - window.innerHeight / 2) / window.innerHeight;
-
-        targetRotationY = -15 + mouseX * 10;
-        targetRotationX = -15 + mouseY * 10;
-      }
-    });
-
-    // Cube drag functionality
-    cube.addEventListener('mousedown', (event) => {
-      isDragging = true;
-      autoRotate = false;
-      previousMouseX = event.clientX;
-      previousMouseY = event.clientY;
-      velocity = { x: 0, y: 0 };
-
-      // Add active class to the face being interacted with
-      const target = event.target;
-      if (target.classList.contains('cube-face')) {
-        faces.forEach(face => face.classList.remove('active'));
-        target.classList.add('active');
-      }
-
-      event.preventDefault();
-    });
-
-    document.addEventListener('mouseup', () => {
-      isDragging = false;
-      // Remove active class from all faces
-      faces.forEach(face => face.classList.remove('active'));
-
-      // Don't resume auto-rotation - keep the cube in the position where user left it
-    });
-
-    document.addEventListener('mousemove', (event) => {
-      if (isDragging) {
-        const deltaX = event.clientX - previousMouseX;
-        const deltaY = event.clientY - previousMouseY;
-
-        // Update velocity for momentum
-        velocity.x = deltaX * 0.3;
-        velocity.y = deltaY * 0.3;
-
-        targetRotationY += deltaX * 0.7;
-        targetRotationX -= deltaY * 0.7;
-
-        previousMouseX = event.clientX;
-        previousMouseY = event.clientY;
-      }
-    });
-
-    // Touch support for mobile
-    cube.addEventListener('touchstart', (event) => {
-      const touch = event.touches[0];
-      isDragging = true;
-      autoRotate = false;
-      previousMouseX = touch.clientX;
-      previousMouseY = touch.clientY;
-      velocity = { x: 0, y: 0 };
-      event.preventDefault();
-    });
-
-    cube.addEventListener('touchmove', (event) => {
-      if (isDragging) {
-        const touch = event.touches[0];
-        const deltaX = touch.clientX - previousMouseX;
-        const deltaY = touch.clientY - previousMouseY;
-
-        velocity.x = deltaX * 0.3;
-        velocity.y = deltaY * 0.3;
-
-        targetRotationY += deltaX * 0.7;
-        targetRotationX -= deltaY * 0.7;
-
-        previousMouseX = touch.clientX;
-        previousMouseY = touch.clientY;
-      }
-      event.preventDefault();
-    });
-
-    cube.addEventListener('touchend', () => {
-      isDragging = false;
-      // Don't resume auto-rotation for touch events either
-    });
-
-    // Auto-rotation with gentle movement
-    function autoRotateFunction() {
-      if (autoRotate && !isDragging) {
-        const time = Date.now() * 0.0003;
-        targetRotationX = currentRotationX + Math.sin(time * 0.7) * 3;
-        targetRotationY = currentRotationY + Math.cos(time) * 3;
+        setTimeout(typePosition, currentSpeed);
+      } else {
+        // Start typing description after position is complete
+        setTimeout(typeDescription, 200);
       }
     }
 
-    // Animation loop with momentum
-    function animate() {
-      // Apply momentum when not dragging
-      if (!isDragging) {
-        targetRotationY += velocity.x;
-        targetRotationX += velocity.y;
-        velocity.x *= dampening;
-        velocity.y *= dampening;
+    let j = 0;
+    let descSpeed = 45; // ⏱️ SPEED: Initial description speed (45ms)
+    function typeDescription(){
+      if(j < descriptionTxt.length){
+        descriptionEl.textContent += descriptionTxt.charAt(j);
+        j++;
+
+        // Speed up after each word (space character)
+        if(descriptionTxt.charAt(j-1) === ' ') {
+          descSpeed = Math.max(12, descSpeed * 0.9); // ⏱️ SPEED: Accelerate by 10%, min 12ms
+        }
+
+        setTimeout(typeDescription, descSpeed);
       }
-
-      // Auto-rotation only when enabled
-      if (autoRotate) {
-        autoRotateFunction();
-      }
-
-      // Smooth interpolation
-      const smoothing = isDragging ? 0.2 : 0.08;
-      currentRotationX += (targetRotationX - currentRotationX) * smoothing;
-      currentRotationY += (targetRotationY - currentRotationY) * smoothing;
-
-      // Apply rotation
-      cube.style.transform = `rotateX(${currentRotationX}deg) rotateY(${currentRotationY}deg)`;
-
-      requestAnimationFrame(animate);
     }
 
-    // Face highlighting on hover
-    faces.forEach(face => {
-      face.addEventListener('mouseenter', () => {
-        if (!isDragging) {
-          face.style.transform = face.style.transform + ' translateZ(3px)';
+    setTimeout(typePosition, 400);
+
+    // Billing pipeline animation
+    const pipelineStages = document.querySelectorAll('.pipeline-stage');
+    const metricItems = document.querySelectorAll('.metric-item');
+    const moneyCounter = document.getElementById('money-counter');
+
+    let currentAmount = 0;
+    let targetAmount = 0;
+    let animationRunning = false;
+
+    // Different metric sets that cycle
+    const metricSets = [
+      [
+        { name: 'CPU', value: '2.4 cores', cost: 4.80 },
+        { name: 'API calls', value: '1,247', cost: 2.49 },
+        { name: 'Storage', value: '4.2GB', cost: 1.68 }
+      ],
+      [
+        { name: 'GPU', value: '0.5 hours', cost: 12.50 },
+        { name: 'Database', value: '2.1GB', cost: 6.30 },
+        { name: 'Network', value: '45GB', cost: 2.25 }
+      ],
+      [
+        { name: 'Lambda', value: '3,421 calls', cost: 1.71 },
+        { name: 'CDN', value: '12GB', cost: 3.60 },
+        { name: 'Monitoring', value: '5 services', cost: 8.50 }
+      ]
+    ];
+
+    let currentMetricSet = 0;
+
+    function animateCounter(target) {
+      const increment = target / 100;
+      const timer = setInterval(() => {
+        currentAmount += increment;
+        if (currentAmount >= target) {
+          currentAmount = target;
+          clearInterval(timer);
+        }
+        moneyCounter.textContent = `$${currentAmount.toFixed(2)}`;
+      }, 15); // ⏱️ SPEED: Counter update interval (15ms = fast, 50ms = slower)
+    }
+
+    function triggerPipelineFlow() {
+      if (animationRunning) return;
+      animationRunning = true;
+
+      // Reset pipeline stages but keep cumulative amount
+      pipelineStages.forEach(stage => {
+        stage.classList.remove('active', 'processing');
+      });
+
+      // Get current metric set and add to cumulative total
+      const currentMetrics = metricSets[currentMetricSet];
+      let batchAmount = 0;
+      currentMetrics.forEach(metric => batchAmount += metric.cost);
+      targetAmount = currentAmount + batchAmount;
+
+      // Update metric display
+      updateMetricDisplay(currentMetrics);
+
+      // Move to next metric set for next cycle
+      currentMetricSet = (currentMetricSet + 1) % metricSets.length;
+
+      // Animate pipeline stages
+      pipelineStages.forEach((stage, index) => {
+        setTimeout(() => {
+          stage.classList.add('processing');
+          setTimeout(() => {
+            stage.classList.remove('processing');
+            stage.classList.add('active');
+
+            // Start money animation on last stage
+            if (index === pipelineStages.length - 1) {
+              setTimeout(() => {
+                animateCounter(targetAmount);
+                setTimeout(() => {
+                  animationRunning = false;
+                }, 500); // ⏱️ SPEED: Pause after money animation (500ms)
+              }, 500); // ⏱️ SPEED: Delay before money starts (500ms)
+            }
+          }, 800); // ⏱️ SPEED: Processing wave duration (800ms = medium, 400ms = fast)
+        }, index * 300 + 500); // ⏱️ SPEED: Delay between stages (600ms) + initial delay (500ms)
+      });
+    }
+
+    function updateMetricDisplay(metrics) {
+      metricItems.forEach((item, index) => {
+        if (metrics[index]) {
+          const metric = metrics[index];
+          item.innerHTML = `${metric.name}: ${metric.value}`;
+          item.dataset.metric = metric.name.toLowerCase();
+        }
+      });
+    }
+
+    // Interactive hover effects
+    metricItems.forEach((item, index) => {
+      item.addEventListener('mouseenter', () => {
+        const currentMetrics = metricSets[currentMetricSet === 0 ? metricSets.length - 1 : currentMetricSet - 1];
+        if (currentMetrics[index]) {
+          const metric = currentMetrics[index];
+          item.innerHTML = `${metric.name}: ${metric.value}<br><small style="opacity: 0.7;">~$${metric.cost.toFixed(2)}</small>`;
         }
       });
 
-      face.addEventListener('mouseleave', () => {
-        if (!face.classList.contains('active')) {
-          // Reset transform by removing the translateZ
-          const baseTransform = face.className.includes('front') ? 'translateZ(200px)' :
-                               face.className.includes('back') ? 'translateZ(-200px) rotateY(180deg)' :
-                               face.className.includes('right') ? 'translateX(200px) rotateY(90deg)' :
-                               face.className.includes('left') ? 'translateX(-200px) rotateY(-90deg)' :
-                               face.className.includes('top') ? 'translateY(-200px) rotateX(90deg)' :
-                               'translateY(200px) rotateX(-90deg)';
-          face.style.transform = baseTransform;
+      item.addEventListener('mouseleave', () => {
+        const currentMetrics = metricSets[currentMetricSet === 0 ? metricSets.length - 1 : currentMetricSet - 1];
+        if (currentMetrics[index]) {
+          const metric = currentMetrics[index];
+          item.innerHTML = `${metric.name}: ${metric.value}`;
         }
+      });
+
+      item.addEventListener('click', () => {
+        triggerPipelineFlow();
       });
     });
 
-    // Start animation
-    animate();
+    pipelineStages.forEach(stage => {
+      stage.addEventListener('click', () => {
+        triggerPipelineFlow();
+      });
+    });
+
+    // Auto-trigger animation periodically
+    setInterval(() => {
+      if (!animationRunning) {
+        triggerPipelineFlow();
+      }
+    }, 4000); // ⏱️ SPEED: Auto-cycle interval (4000ms = 4sec between metric sets)
+
+    // Initialize with first metric set
+    updateMetricDisplay(metricSets[0]);
+
+    // Initial animation after page load
+    setTimeout(() => {
+      triggerPipelineFlow();
+    }, 3000); // ⏱️ SPEED: Initial delay after page load (3000ms = 3sec)
   </script>
 </body>
 </html>

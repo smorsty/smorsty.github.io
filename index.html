@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oleg Rudenko — Senior Software Engineer</title>
+  <title>Oleg Rudenko — Member of Technical Staff</title>
   <style>
     :root {
       --bg: #0f0f0f;
@@ -197,7 +197,7 @@
       animation: pulse 2s infinite;
     }
 
-    .invoice-output {
+    .findings-output {
       background: rgba(100, 255, 100, 0.1);
       border: 2px solid rgba(100, 255, 100, 0.3);
       border-radius: 12px;
@@ -211,7 +211,7 @@
       box-shadow: 0 0 30px rgba(100, 255, 100, 0.1);
     }
 
-    .money-amount {
+    .findings-count {
       font-size: 24px;
       font-weight: 700;
       color: #00ff88;
@@ -353,12 +353,12 @@
       .pipeline-arrow {
         font-size: 18px;
       }
-      .invoice-output {
+      .findings-output {
         padding: 16px 20px;
         font-size: 16px;
         text-align: center;
       }
-      .money-amount {
+      .findings-count {
         font-size: 20px;
       }
       .flowing-dots {
@@ -387,19 +387,19 @@
     <div class="right-side">
       <div class="pipeline">
         <div class="metrics-input">
-          <div class="metric-item" data-metric="cpu">CPU: 2.4 cores</div>
-          <div class="metric-item" data-metric="api">API calls: 1,247</div>
-          <div class="metric-item" data-metric="storage">Storage: 4.2GB</div>
+          <div class="metric-item" data-metric="spec">Spec: 248 pages</div>
+          <div class="metric-item" data-metric="scan">Scan: 36 images</div>
+          <div class="metric-item" data-metric="interview">Interview: 41 min</div>
         </div>
 
         <div class="processing-pipeline">
-          <div class="pipeline-stage" data-stage="collect">Collect</div>
+          <div class="pipeline-stage" data-stage="ingest">Ingest</div>
           <div class="pipeline-arrow">→</div>
-          <div class="pipeline-stage" data-stage="aggregate">Aggregate</div>
+          <div class="pipeline-stage" data-stage="ocr">OCR</div>
           <div class="pipeline-arrow">→</div>
-          <div class="pipeline-stage" data-stage="process">Process</div>
+          <div class="pipeline-stage" data-stage="reason">Reason</div>
           <div class="pipeline-arrow">→</div>
-          <div class="pipeline-stage" data-stage="bill">Bill</div>
+          <div class="pipeline-stage" data-stage="report">Report</div>
         </div>
 
         <div class="flowing-dots">
@@ -409,8 +409,8 @@
           <div class="dot"></div>
         </div>
 
-        <div class="invoice-output">
-          Invoice: <span class="money-amount" id="money-counter">$0.00</span>
+        <div class="findings-output">
+          Findings: <span class="findings-count" id="findings-counter">0</span>
         </div>
       </div>
     </div>
@@ -419,8 +419,8 @@
   <script>
     const positionEl = document.querySelector('h2');
     const descriptionEl = document.querySelector('.description');
-    const positionTxt = 'Senior Software Engineer at Yandex Cloud';
-    const descriptionTxt = 'Building backend systems that process event streams and calculate billing';
+    const positionTxt = 'Member of Technical Staff at Seamflow';
+    const descriptionTxt = 'Building AI software for the testing, inspection and certification industry';
 
     let i = 0;
     let currentSpeed = 55; // ⏱️ SPEED: Initial typing speed (55ms)
@@ -467,10 +467,10 @@
       document.documentElement.classList.add('yandex-browser');
     }
 
-    // Billing pipeline animation
+    // Document review pipeline animation
     const pipelineStages = document.querySelectorAll('.pipeline-stage');
     const metricItems = document.querySelectorAll('.metric-item');
-    const moneyCounter = document.getElementById('money-counter');
+    const findingsCounter = document.getElementById('findings-counter');
 
     let currentAmount = 0;
     let targetAmount = 0;
@@ -479,19 +479,19 @@
     // Different metric sets that cycle
     const metricSets = [
       [
-        { name: 'CPU', value: '2.4 cores', cost: 4.80 },
-        { name: 'API calls', value: '1,247', cost: 2.49 },
-        { name: 'Storage', value: '4.2GB', cost: 1.68 }
+        { name: 'Spec', value: '248 pages', cost: 7 },
+        { name: 'Scan', value: '36 images', cost: 4 },
+        { name: 'Interview', value: '41 min', cost: 2 }
       ],
       [
-        { name: 'GPU', value: '0.5 hours', cost: 12.50 },
-        { name: 'Database', value: '2.1GB', cost: 6.30 },
-        { name: 'Network', value: '45GB', cost: 2.25 }
+        { name: 'Drawings', value: '112 sheets', cost: 5 },
+        { name: 'Test report', value: '18 pages', cost: 3 },
+        { name: 'Checklist', value: '64 answers', cost: 6 }
       ],
       [
-        { name: 'Lambda', value: '3,421 calls', cost: 1.71 },
-        { name: 'CDN', value: '12GB', cost: 3.60 },
-        { name: 'Monitoring', value: '5 services', cost: 8.50 }
+        { name: 'Certificate', value: '9 docs', cost: 2 },
+        { name: 'Site photos', value: '154 files', cost: 8 },
+        { name: 'Audit notes', value: '27 pages', cost: 4 }
       ]
     ];
 
@@ -516,7 +516,7 @@
           currentAmount = target;
           clearInterval(timer);
         }
-        moneyCounter.textContent = `$${currentAmount.toFixed(2)}`;
+        findingsCounter.textContent = `${Math.round(currentAmount)}`;
       }, 16); // ⏱️ SPEED: 60fps updates (16ms)
     }
 
@@ -549,14 +549,14 @@
             stage.classList.remove('processing');
             stage.classList.add('active');
 
-            // Start money animation on last stage
+            // Start findings animation on last stage
             if (index === pipelineStages.length - 1) {
               setTimeout(() => {
                 animateCounter(targetAmount);
                 setTimeout(() => {
                   animationRunning = false;
-                }, 500); // ⏱️ SPEED: Pause after money animation (500ms)
-              }, 500); // ⏱️ SPEED: Delay before money starts (500ms)
+                }, 500); // ⏱️ SPEED: Pause after findings animation (500ms)
+              }, 500); // ⏱️ SPEED: Delay before findings start (500ms)
             }
           }, 800); // ⏱️ SPEED: Processing wave duration (800ms = medium, 400ms = fast)
         }, index * 300 + 500); // ⏱️ SPEED: Delay between stages (600ms) + initial delay (500ms)
@@ -579,7 +579,7 @@
         const currentMetrics = metricSets[currentMetricSet === 0 ? metricSets.length - 1 : currentMetricSet - 1];
         if (currentMetrics[index]) {
           const metric = currentMetrics[index];
-          item.innerHTML = `${metric.name}: ${metric.value}<br><small style="opacity: 0.7;">~$${metric.cost.toFixed(2)}</small>`;
+          item.innerHTML = `${metric.name}: ${metric.value}<br><small style="opacity: 0.7;">+${metric.cost} findings</small>`;
         }
       });
 

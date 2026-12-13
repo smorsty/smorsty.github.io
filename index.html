@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,12 +9,6 @@
       --bg: #0f0f0f;
       --fg: #e9e9e9;
       --accent: #ffffff;
-      --description-offset: 97px; /* Default for most browsers */
-    }
-
-    /* Yandex Browser specific - detect by user agent via JavaScript */
-    .yandex-browser {
-      --description-offset: 80px;
     }
     * {
       margin: 0;
@@ -25,394 +19,162 @@
       background: var(--bg);
       color: var(--fg);
       font-family: system-ui, -apple-system, sans-serif;
-      display: flex;
-      flex-direction: column;
       height: 100vh;
       overflow: hidden;
     }
-    .header {
+    #field {
+      position: fixed;
+      inset: 0;
       width: 100%;
+      height: 100%;
+      z-index: 0;
+      display: block;
+    }
+    .page {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      pointer-events: none;
+    }
+    .page a {
+      pointer-events: auto;
+    }
+    .header {
       display: flex;
       justify-content: flex-end;
       padding: 20px 40px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
-    .container {
-      display: flex;
-      width: 100%;
-      flex: 1;
-    }
-    .left-side {
-      width: 50%;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      text-align: left;
-      padding: 0 40px;
-      padding-top: 200px;
-    }
-    .right-side {
-      width: 60%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      perspective: 1200px;
-      padding-left: 40px;
-    }
-
-    h1 {
-      font-size: 96px;
-      font-weight: 600;
-      margin-bottom: 16px;
-      transition: text-shadow 0.25s ease;
-      margin-top: 0;
-    }
-    h1:hover {
-      text-shadow: 0 0 12px rgba(255,255,255,0.7);
-    }
-    h2 {
-      opacity: 0.8;
-      font-weight: 500;
-      font-size: 36px;
-      margin-bottom: 16px;
-      max-width: 100%;
-      line-height: 1.3;
-    }
-    .description {
-      opacity: 0.7;
-      font-weight: 400;
-      font-size: 22px;
-      margin-top: var(--description-offset, 80px);
-      margin-bottom: 48px;
-      max-width: 100%;
-      line-height: 1.4;
-    }
     .links {
       display: flex;
-      flex-direction: row;
-      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
       gap: 40px;
     }
     .links a {
       color: var(--accent);
       text-decoration: none;
-      font-size: 24px;
-      transition: all 0.3s ease;
+      font-size: 22px;
+      transition: opacity 0.3s ease;
     }
     .links a:hover {
       text-decoration: underline;
-      transform: translateY(-5px);
     }
-    .pipeline {
-      width: 100%;
-      max-width: 600px;
-      height: 400px;
-      position: relative;
+    .intro {
+      flex: 1;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: center;
-      flex-direction: column;
-      gap: 60px;
+      padding: 0 80px;
+      max-width: 940px;
     }
-
-    .metrics-input {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      opacity: 0;
-      animation: fadeIn 0.5s ease forwards 1s;
-    }
-
-    .metric-item {
-      background: rgba(100, 150, 255, 0.1);
-      border: 1px solid rgba(100, 150, 255, 0.3);
-      border-radius: 8px;
-      padding: 12px 16px;
-      font-size: 14px;
-      font-family: 'Courier New', monospace;
-      color: rgba(255, 255, 255, 0.9);
-      min-width: 160px;
-      transition: all 0.3s ease;
-      backdrop-filter: blur(10px);
-    }
-
-    .metric-item:hover {
-      background: rgba(100, 150, 255, 0.2);
-      border-color: rgba(100, 150, 255, 0.5);
-      box-shadow: 0 0 20px rgba(100, 150, 255, 0.2);
-    }
-
-    .processing-pipeline {
-      display: flex;
-      align-items: center;
-      gap: 40px;
-      opacity: 0;
-      animation: fadeIn 0.5s ease forwards 2s;
-    }
-
-    .pipeline-stage {
-      background: rgba(255, 255, 255, 0.08);
-      border: 2px solid rgba(255, 255, 255, 0.15);
-      border-radius: 12px;
-      padding: 16px 20px;
-      font-size: 14px;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.9);
-      transition: all 0.3s ease;
-      backdrop-filter: blur(10px);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .pipeline-stage:hover {
-      background: rgba(255, 255, 255, 0.15);
-      border-color: rgba(255, 255, 255, 0.4);
-      box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
-    }
-
-    .pipeline-stage.active {
-      background: rgba(100, 255, 150, 0.15);
-      border-color: rgba(100, 255, 150, 0.4);
-      box-shadow: 0 0 30px rgba(100, 255, 150, 0.2);
-    }
-
-    .pipeline-stage::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-      transition: left 0.8s ease;
-    }
-
-    .pipeline-stage.processing::before {
-      left: 100%;
-    }
-
-    .pipeline-arrow {
-      color: rgba(255, 255, 255, 0.5);
-      font-size: 24px;
-      animation: pulse 2s infinite;
-    }
-
-    .findings-output {
-      background: rgba(100, 255, 100, 0.1);
-      border: 2px solid rgba(100, 255, 100, 0.3);
-      border-radius: 12px;
-      padding: 20px 24px;
-      font-size: 18px;
+    h1 {
+      font-size: 88px;
       font-weight: 600;
-      color: rgba(100, 255, 100, 1);
-      backdrop-filter: blur(10px);
-      opacity: 0;
-      animation: fadeIn 0.5s ease forwards 4s, glow 2s infinite 4.5s;
-      box-shadow: 0 0 30px rgba(100, 255, 100, 0.1);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+      transition: text-shadow 0.25s ease;
     }
-
-    .findings-count {
-      font-size: 24px;
-      font-weight: 700;
-      color: #00ff88;
-      text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    h1:hover {
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.7);
     }
-
-    .flowing-dots {
-      position: absolute;
-      top: 50%;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      overflow: hidden;
-      opacity: 0;
-      animation: fadeIn 0.3s ease forwards 2.5s;
+    h2 {
+      font-size: 30px;
+      font-weight: 500;
+      line-height: 1.3;
+      opacity: 0.85;
+      margin-bottom: 20px;
+      min-height: 1.3em;
     }
-
-    .dot {
-      position: absolute;
-      width: 6px;
-      height: 6px;
-      background: rgba(100, 150, 255, 0.8);
-      border-radius: 50%;
-      top: -2px;
-      box-shadow: 0 0 10px rgba(100, 150, 255, 0.6);
-      animation: flowRight 3s linear infinite;
+    .description {
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.5;
+      opacity: 0.6;
+      max-width: 640px;
+      min-height: 3em;
     }
-
-    .dot:nth-child(2) { animation-delay: 0.5s; }
-    .dot:nth-child(3) { animation-delay: 1s; }
-    .dot:nth-child(4) { animation-delay: 1.5s; }
-
-    @keyframes fadeIn {
-      to { opacity: 1; }
+    .tuner {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 26px;
+      align-items: center;
+      padding: 12px 20px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.7);
     }
-
-    @keyframes flowRight {
-      0% {
-        left: -10px;
-        opacity: 0;
-      }
-      10% {
-        opacity: 1;
-      }
-      90% {
-        opacity: 1;
-      }
-      100% {
-        left: calc(100% + 10px);
-        opacity: 0;
-      }
+    .tuner label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 0.5; }
-      50% { opacity: 1; }
+    .tuner input {
+      width: 170px;
+      accent-color: #e9e9e9;
     }
-
-    @keyframes glow {
-      0%, 100% {
-        box-shadow: 0 0 30px rgba(100, 255, 100, 0.1);
-      }
-      50% {
-        box-shadow: 0 0 40px rgba(100, 255, 100, 0.3);
-      }
+    .tuner output {
+      color: #fff;
+      font-variant-numeric: tabular-nums;
     }
-
-
-
     @media (max-width: 768px) {
-      body {
-        height: auto;
-        min-height: 100vh;
-        overflow-x: hidden;
-        overflow-y: auto;
+      .header {
+        padding: 16px 20px;
       }
-      .container {
-        flex-direction: column;
-        height: auto;
-        padding: 20px 0;
+      .links {
+        gap: 18px;
       }
-      .left-side {
-        width: 100%;
-        padding: 20px;
-        text-align: center;
-        justify-content: flex-start;
-        padding-top: 40px;
+      .links a {
+        font-size: 15px;
       }
-      .right-side {
-        width: 100%;
-        padding: 20px;
-        padding-left: 20px;
-        margin-top: 30px;
+      .intro {
+        padding: 0 24px;
       }
       h1 {
-        font-size: 48px;
-        margin-top: 0;
-        margin-bottom: 12px;
+        font-size: 44px;
+        margin-bottom: 16px;
       }
       h2 {
-        font-size: 20px;
-        margin-bottom: 12px;
+        font-size: 19px;
+        margin-bottom: 14px;
+        min-height: 2.6em;
       }
       .description {
         font-size: 16px;
-        margin-top: 8px;
-        margin-bottom: 0;
-      }
-      .pipeline {
-        max-width: 100%;
-        width: 100%;
-        height: auto;
-        gap: 40px;
-        padding: 0 10px;
-      }
-      .metrics-input {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-      }
-      .metric-item {
-        font-size: 12px;
-        padding: 8px 12px;
-        min-width: 110px;
-        margin: 2px;
-      }
-      .processing-pipeline {
-        gap: 15px;
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-      .pipeline-stage {
-        padding: 10px 14px;
-        font-size: 12px;
-        min-width: 70px;
-        text-align: center;
-      }
-      .pipeline-arrow {
-        font-size: 18px;
-      }
-      .findings-output {
-        padding: 16px 20px;
-        font-size: 16px;
-        text-align: center;
-      }
-      .findings-count {
-        font-size: 20px;
-      }
-      .flowing-dots {
-        display: none;
+        min-height: 4.5em;
       }
     }
   </style>
 </head>
 <body>
-  <div class="header">
-    <div class="links">
-      <a href="mailto:olegrudenko033@gmail.com">email</a>
-      <a href="https://t.me/smorsty" target="_blank">telegram</a>
-      <a href="https://www.linkedin.com/in/oleg-rudenko-baa617232/" target="_blank">linkedin</a>
-      <a href="rudenko_oleg_CV.pdf" download>download CV (pdf)</a>
-    </div>
-  </div>
+  <canvas id="field"></canvas>
 
-  <div class="container">
-    <div class="left-side">
+  <div class="page">
+    <div class="header">
+      <div class="links">
+        <a href="mailto:olegrudenko033@gmail.com">email</a>
+        <a href="https://t.me/smorsty" target="_blank">telegram</a>
+        <a href="https://www.linkedin.com/in/oleg-rudenko-baa617232/" target="_blank">linkedin</a>
+        <a href="rudenko_oleg_CV.pdf" download>download CV (pdf)</a>
+      </div>
+    </div>
+
+    <div class="intro">
       <h1>Oleg Rudenko</h1>
       <h2></h2>
       <p class="description"></p>
-    </div>
-
-    <div class="right-side">
-      <div class="pipeline">
-        <div class="metrics-input">
-          <div class="metric-item" data-metric="spec">Spec: 248 pages</div>
-          <div class="metric-item" data-metric="scan">Scan: 36 images</div>
-          <div class="metric-item" data-metric="interview">Interview: 41 min</div>
-        </div>
-
-        <div class="processing-pipeline">
-          <div class="pipeline-stage" data-stage="ingest">Ingest</div>
-          <div class="pipeline-arrow">→</div>
-          <div class="pipeline-stage" data-stage="ocr">OCR</div>
-          <div class="pipeline-arrow">→</div>
-          <div class="pipeline-stage" data-stage="reason">Reason</div>
-          <div class="pipeline-arrow">→</div>
-          <div class="pipeline-stage" data-stage="report">Report</div>
-        </div>
-
-        <div class="flowing-dots">
-          <div class="dot"></div>
-          <div class="dot"></div>
-          <div class="dot"></div>
-          <div class="dot"></div>
-        </div>
-
-        <div class="findings-output">
-          Findings: <span class="findings-count" id="findings-counter">0</span>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -422,200 +184,224 @@
     const positionTxt = 'Member of Technical Staff at Seamflow';
     const descriptionTxt = 'Building AI software for the testing, inspection and certification industry';
 
-    let i = 0;
-    let currentSpeed = 55; // ⏱️ SPEED: Initial typing speed (55ms)
+    let positionIndex = 0;
+    let positionSpeed = 55;
     positionEl.textContent = '';
     descriptionEl.textContent = '';
 
-    function typePosition(){
-      if(i < positionTxt.length){
-        positionEl.textContent += positionTxt.charAt(i);
-        i++;
-
-        // Speed up after each word (space character)
-        if(positionTxt.charAt(i-1) === ' ') {
-          currentSpeed = Math.max(15, currentSpeed * 0.95); // ⏱️ SPEED: Accelerate by 10%, min 15ms
+    function typePosition() {
+      if (positionIndex < positionTxt.length) {
+        positionEl.textContent += positionTxt.charAt(positionIndex);
+        positionIndex++;
+        if (positionTxt.charAt(positionIndex - 1) === ' ') {
+          positionSpeed = Math.max(15, positionSpeed * 0.95);
         }
-
-        setTimeout(typePosition, currentSpeed);
+        setTimeout(typePosition, positionSpeed);
       } else {
-        // Start typing description after position is complete
         setTimeout(typeDescription, 200);
       }
     }
 
-    let j = 0;
-    let descSpeed = 45; // ⏱️ SPEED: Initial description speed (45ms)
-    function typeDescription(){
-      if(j < descriptionTxt.length){
-        descriptionEl.textContent += descriptionTxt.charAt(j);
-        j++;
+    let descriptionIndex = 0;
+    let descriptionSpeed = 45;
 
-        // Speed up after each word (space character)
-        if(descriptionTxt.charAt(j-1) === ' ') {
-          descSpeed = Math.max(12, descSpeed * 0.9); // ⏱️ SPEED: Accelerate by 10%, min 12ms
-        }
-
-        setTimeout(typeDescription, descSpeed);
+    function typeDescription() {
+      if (descriptionIndex >= descriptionTxt.length) return;
+      descriptionEl.textContent += descriptionTxt.charAt(descriptionIndex);
+      descriptionIndex++;
+      if (descriptionTxt.charAt(descriptionIndex - 1) === ' ') {
+        descriptionSpeed = Math.max(12, descriptionSpeed * 0.9);
       }
+      setTimeout(typeDescription, descriptionSpeed);
     }
 
     setTimeout(typePosition, 400);
 
-    // Detect Yandex Browser and apply specific styles
-    if (navigator.userAgent.includes('YaBrowser')) {
-      document.documentElement.classList.add('yandex-browser');
-    }
+    const canvas = document.getElementById('field');
+    const ctx = canvas.getContext('2d');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Document review pipeline animation
-    const pipelineStages = document.querySelectorAll('.pipeline-stage');
-    const metricItems = document.querySelectorAll('.metric-item');
-    const findingsCounter = document.getElementById('findings-counter');
+    const MASS_LIMIT = 50;
+    let massHold = 500;
+    let massFade = 7000;
 
-    let currentAmount = 0;
-    let targetAmount = 0;
-    let animationRunning = false;
+    const masses = [];
+    const pointer = { x: -9999, y: -9999, everMoved: false };
 
-    // Different metric sets that cycle
-    const metricSets = [
-      [
-        { name: 'Spec', value: '248 pages', cost: 7 },
-        { name: 'Scan', value: '36 images', cost: 4 },
-        { name: 'Interview', value: '41 min', cost: 2 }
-      ],
-      [
-        { name: 'Drawings', value: '112 sheets', cost: 5 },
-        { name: 'Test report', value: '18 pages', cost: 3 },
-        { name: 'Checklist', value: '64 answers', cost: 6 }
-      ],
-      [
-        { name: 'Certificate', value: '9 docs', cost: 2 },
-        { name: 'Site photos', value: '154 files', cost: 8 },
-        { name: 'Audit notes', value: '27 pages', cost: 4 }
-      ]
-    ];
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let points = [];
 
-    let currentMetricSet = 0;
-
-    function animateCounter(target) {
-      const duration = 1000; // ⏱️ SPEED: Fixed duration (1000ms = 1 second)
-      const startAmount = currentAmount;
-      const totalChange = target - startAmount;
-      const startTime = Date.now();
-
-      const timer = setInterval(() => {
-        const elapsed = Date.now() - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-
-        // Smooth easing curve
-        const easedProgress = progress * progress * (3 - 2 * progress);
-
-        currentAmount = startAmount + (totalChange * easedProgress);
-
-        if (progress >= 1) {
-          currentAmount = target;
-          clearInterval(timer);
+    function buildGrid() {
+      const spacing = width < 768 ? 34 : 28;
+      points = [];
+      for (let x = spacing / 2; x < width; x += spacing) {
+        for (let y = spacing / 2; y < height; y += spacing) {
+          points.push({ x, y });
         }
-        findingsCounter.textContent = `${Math.round(currentAmount)}`;
-      }, 16); // ⏱️ SPEED: 60fps updates (16ms)
-    }
-
-    function triggerPipelineFlow() {
-      if (animationRunning) return;
-      animationRunning = true;
-
-      // Reset pipeline stages but keep cumulative amount
-      pipelineStages.forEach(stage => {
-        stage.classList.remove('active', 'processing');
-      });
-
-      // Get current metric set and add to cumulative total
-      const currentMetrics = metricSets[currentMetricSet];
-      let batchAmount = 0;
-      currentMetrics.forEach(metric => batchAmount += metric.cost);
-      targetAmount = currentAmount + batchAmount;
-
-      // Update metric display
-      updateMetricDisplay(currentMetrics);
-
-      // Move to next metric set for next cycle
-      currentMetricSet = (currentMetricSet + 1) % metricSets.length;
-
-      // Animate pipeline stages
-      pipelineStages.forEach((stage, index) => {
-        setTimeout(() => {
-          stage.classList.add('processing');
-          setTimeout(() => {
-            stage.classList.remove('processing');
-            stage.classList.add('active');
-
-            // Start findings animation on last stage
-            if (index === pipelineStages.length - 1) {
-              setTimeout(() => {
-                animateCounter(targetAmount);
-                setTimeout(() => {
-                  animationRunning = false;
-                }, 500); // ⏱️ SPEED: Pause after findings animation (500ms)
-              }, 500); // ⏱️ SPEED: Delay before findings start (500ms)
-            }
-          }, 800); // ⏱️ SPEED: Processing wave duration (800ms = medium, 400ms = fast)
-        }, index * 300 + 500); // ⏱️ SPEED: Delay between stages (600ms) + initial delay (500ms)
-      });
-    }
-
-    function updateMetricDisplay(metrics) {
-      metricItems.forEach((item, index) => {
-        if (metrics[index]) {
-          const metric = metrics[index];
-          item.innerHTML = `${metric.name}: ${metric.value}`;
-          item.dataset.metric = metric.name.toLowerCase();
-        }
-      });
-    }
-
-    // Interactive hover effects
-    metricItems.forEach((item, index) => {
-      item.addEventListener('mouseenter', () => {
-        const currentMetrics = metricSets[currentMetricSet === 0 ? metricSets.length - 1 : currentMetricSet - 1];
-        if (currentMetrics[index]) {
-          const metric = currentMetrics[index];
-          item.innerHTML = `${metric.name}: ${metric.value}<br><small style="opacity: 0.7;">+${metric.cost} findings</small>`;
-        }
-      });
-
-      item.addEventListener('mouseleave', () => {
-        const currentMetrics = metricSets[currentMetricSet === 0 ? metricSets.length - 1 : currentMetricSet - 1];
-        if (currentMetrics[index]) {
-          const metric = currentMetrics[index];
-          item.innerHTML = `${metric.name}: ${metric.value}`;
-        }
-      });
-
-      item.addEventListener('click', () => {
-        triggerPipelineFlow();
-      });
-    });
-
-    pipelineStages.forEach(stage => {
-      stage.addEventListener('click', () => {
-        triggerPipelineFlow();
-      });
-    });
-
-    // Auto-trigger animation periodically
-    setInterval(() => {
-      if (!animationRunning) {
-        triggerPipelineFlow();
       }
-    }, 4000); // ⏱️ SPEED: Auto-cycle interval (4000ms = 4sec between metric sets)
+    }
 
-    // Initialize with first metric set
-    updateMetricDisplay(metricSets[0]);
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildGrid();
+    }
 
-    // Initial animation after page load
-    setTimeout(() => {
-      triggerPipelineFlow();
-    }, 3000); // ⏱️ SPEED: Initial delay after page load (3000ms = 3sec)
+    function movePointer(x, y) {
+      pointer.x = x;
+      pointer.y = y;
+      pointer.everMoved = true;
+    }
+
+    function driftPointer(time) {
+      if (pointer.everMoved) return;
+      const t = time / 1000;
+      pointer.x = width * (0.5 + 0.32 * Math.cos(t * 0.21) * Math.cos(t * 0.07));
+      pointer.y = height * (0.5 + 0.3 * Math.sin(t * 0.17));
+    }
+
+    function placeMass(x, y, time) {
+      masses.push({ x, y, born: time });
+      if (masses.length > MASS_LIMIT) masses.shift();
+    }
+
+    function massEnvelope(mass, time) {
+      const age = time - mass.born;
+      if (age > massHold + massFade) return 0;
+      const rising = Math.min(1, age / 420);
+      if (age <= massHold) return rising;
+      return rising * (1 - (age - massHold) / massFade);
+    }
+
+    function draw(time) {
+      ctx.clearRect(0, 0, width, height);
+      while (masses.length > 0 && massEnvelope(masses[0], time) === 0) masses.shift();
+
+      const reach = Math.min(width, height) * 0.45;
+      const cursorRadius = reach * 1.2;
+      const massRadius = reach * 0.95;
+
+      const live = [];
+      for (const mass of masses) {
+        const weight = massEnvelope(mass, time);
+        if (weight > 0) live.push({ x: mass.x, y: mass.y, weight });
+      }
+
+      ctx.fillStyle = '#e9e9e9';
+      for (const point of points) {
+        const cursorDx = pointer.x - point.x;
+        const cursorDy = pointer.y - point.y;
+        const cursorDistance = Math.hypot(cursorDx, cursorDy) || 0.001;
+        const cursorFalloff = Math.max(0, 1 - cursorDistance / cursorRadius);
+        const cursorPull = Math.min(cursorDistance * 0.7, cursorFalloff * cursorFalloff * 58);
+
+        let shiftX = (cursorDx / cursorDistance) * cursorPull;
+        let shiftY = (cursorDy / cursorDistance) * cursorPull;
+        let heat = cursorFalloff * cursorFalloff;
+
+        for (const mass of live) {
+          const dx = mass.x - point.x;
+          const dy = mass.y - point.y;
+          if (dx > massRadius || dx < -massRadius || dy > massRadius || dy < -massRadius) continue;
+          const distance = Math.hypot(dx, dy) || 0.001;
+          if (distance > massRadius) continue;
+          const falloff = 1 - distance / massRadius;
+          const pull = Math.min(distance * 0.82, falloff * falloff * 104 * mass.weight);
+          shiftX += (dx / distance) * pull;
+          shiftY += (dy / distance) * pull;
+          heat += falloff * falloff * mass.weight;
+        }
+
+        const glow = Math.min(1, heat);
+        ctx.globalAlpha = 0.12 + glow * 0.8;
+        ctx.beginPath();
+        ctx.arc(point.x + shiftX, point.y + shiftY, 0.8 + glow * 2.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (const mass of masses) {
+        const weight = massEnvelope(mass, time);
+        const age = time - mass.born;
+        ctx.globalAlpha = weight * 0.9;
+        ctx.beginPath();
+        ctx.arc(mass.x, mass.y, 2.6, 0, Math.PI * 2);
+        ctx.fill();
+        if (age < 700) {
+          ctx.globalAlpha = (1 - age / 700) * 0.5;
+          ctx.strokeStyle = '#e9e9e9';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(mass.x, mass.y, 6 + (age / 700) * 42, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function frame(time) {
+      driftPointer(time);
+      draw(time);
+      requestAnimationFrame(frame);
+    }
+
+    window.addEventListener('resize', resize);
+    window.addEventListener('pointermove', (event) => movePointer(event.clientX, event.clientY));
+    window.addEventListener('pointerdown', (event) => {
+      movePointer(event.clientX, event.clientY);
+      if (event.target.closest('a, button, input, .tuner') !== null) return;
+      placeMass(event.clientX, event.clientY, performance.now());
+    });
+
+    function buildTuner() {
+      const panel = document.createElement('div');
+      panel.className = 'tuner';
+      panel.innerHTML = `
+        <label>
+          <span>fade starts after <output id="hold-value"></output></span>
+          <input id="hold-input" type="range" min="0" max="10000" step="100" value="${massHold}" />
+        </label>
+        <label>
+          <span>fade lasts <output id="fade-value"></output></span>
+          <input id="fade-input" type="range" min="500" max="40000" step="500" value="${massFade}" />
+        </label>
+        <span>gone at <output id="total-value"></output></span>
+      `;
+      document.body.appendChild(panel);
+
+      const holdInput = panel.querySelector('#hold-input');
+      const fadeInput = panel.querySelector('#fade-input');
+      const holdValue = panel.querySelector('#hold-value');
+      const fadeValue = panel.querySelector('#fade-value');
+      const totalValue = panel.querySelector('#total-value');
+
+      function readTuner() {
+        massHold = Number(holdInput.value);
+        massFade = Number(fadeInput.value);
+        holdValue.textContent = `${(massHold / 1000).toFixed(1)}s`;
+        fadeValue.textContent = `${(massFade / 1000).toFixed(1)}s`;
+        totalValue.textContent = `${((massHold + massFade) / 1000).toFixed(1)}s`;
+      }
+
+      holdInput.addEventListener('input', readTuner);
+      fadeInput.addEventListener('input', readTuner);
+      readTuner();
+    }
+
+    if (new URLSearchParams(location.search).get('tune') === '1') buildTuner();
+
+    resize();
+    if (reducedMotion) {
+      driftPointer(0);
+      draw(0);
+    } else {
+      requestAnimationFrame(frame);
+    }
   </script>
 </body>
 </html>

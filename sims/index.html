@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Sims · Закрытый доступ</title>
+  <style id="lock-style">
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: radial-gradient(ellipse at 25% 20%, #1d273b 0%, #101521 55%, #090c14 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      color: #f4f7fc;
+      -webkit-font-smoothing: antialiased;
+    }
+    .gate {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%; max-width: 400px;
+      padding: 36px 30px 28px;
+      border-radius: 24px;
+      background: rgba(18, 24, 38, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.62);
+      text-align: center;
+    }
+    .plumbob {
+      width: 34px; height: 54px; margin: 0 auto 20px;
+      background: linear-gradient(135deg, #a6ff78 0%, #27d456 55%, #0f8a36 100%);
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+      filter: drop-shadow(0 0 18px rgba(64, 240, 118, 0.72));
+      animation: float 2.8s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    h1 {
+      font-family: "Baskerville", "Georgia", serif;
+      font-size: 32px; font-weight: 400; color: #fff8ee;
+      margin-bottom: 8px;
+    }
+    .sub {
+      font-size: 14px; color: rgba(230, 236, 248, 0.7);
+      margin-bottom: 22px; line-height: 1.45;
+    }
+    .hint-sub {
+      font-size: 12.5px; color: #f0cf96;
+      margin: -12px 0 18px; line-height: 1.4;
+    }
+    .field { position: relative; margin-bottom: 14px; }
+    .field input {
+      width: 100%; height: 48px; border-radius: 13px;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff; font-size: 16px;
+      padding: 0 46px 0 15px; outline: none;
+      transition: border-color 0.16s, background 0.16s;
+    }
+    .field input:focus {
+      border-color: #54eb80;
+      background: rgba(255, 255, 255, 0.09);
+    }
+    .field input.bad {
+      border-color: #ff6b6b;
+      animation: shake 0.32s;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25%, 75% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+    }
+    .eye {
+      position: absolute; right: 8px; top: 8px;
+      width: 32px; height: 32px; border: 0; border-radius: 8px;
+      background: transparent; color: rgba(255, 255, 255, 0.6);
+      cursor: pointer; font-size: 16px;
+    }
+    .eye:hover { color: #fff; }
+    .btn {
+      width: 100%; height: 48px; border: 0; border-radius: 13px;
+      background: linear-gradient(135deg, #52eb7d, #1eb84c);
+      color: #06210f; font-size: 16px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 10px 26px rgba(42, 212, 92, 0.32);
+      transition: transform 0.12s, opacity 0.15s;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.65; cursor: default; }
+    .err {
+      min-height: 20px; margin-top: 12px;
+      font-size: 13.5px; color: #ff8080;
+    }
+    .foot {
+      margin-top: 16px; padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px; color: rgba(220, 228, 244, 0.48);
+    }
+  </style>
+</head>
+<body>
+  <main class="gate" id="gate">
+    <form class="card" id="unlock-form" autocomplete="off">
+      <div class="plumbob" aria-hidden="true"></div>
+      <h1>Закрытый доступ</h1>
+      <p class="sub">Введи пароль, чтобы открыть игру</p>
+      
+      <div class="field">
+        <input id="pw" type="password" placeholder="Пароль" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" autofocus />
+        <button type="button" class="eye" id="toggle-eye" aria-label="Показать пароль">👁</button>
+      </div>
+      <button type="submit" class="btn" id="submit-btn">Войти</button>
+      <p class="err" id="err"></p>
+      <p class="foot">Зашифровано AES-256-GCM · расшифровывается локально в браузере</p>
+    </form>
+  </main>
+
+  <script>
+  (function () {
+    const form = document.getElementById('unlock-form');
+    const pwEl = document.getElementById('pw');
+    const btn = document.getElementById('submit-btn');
+    const errEl = document.getElementById('err');
+    const eyeBtn = document.getElementById('toggle-eye');
+    let payloadCache = null;
+
+    eyeBtn.addEventListener('click', () => {
+      pwEl.type = pwEl.type === 'password' ? 'text' : 'password';
+      pwEl.focus();
+    });
+    pwEl.addEventListener('input', () => { pwEl.classList.remove('bad'); errEl.textContent = ''; });
+
+    async function fetchPayload() {
+      if (payloadCache) return payloadCache;
+      const res = await fetch('./payload.enc', { cache: 'no-store' });
+      if (!res.ok) throw new Error('Не удалось загрузить файл игры');
+      payloadCache = new Uint8Array(await res.arrayBuffer());
+      return payloadCache;
+    }
+
+    async function decryptAndBoot(password) {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error('Открой ссылку по HTTPS (crypto.subtle недоступен)');
+      }
+      const raw = await fetchPayload();
+      const magic = String.fromCharCode(raw[0], raw[1], raw[2], raw[3]);
+      if (magic !== 'SIMS' || raw.length < 52) throw new Error('Повреждённый пакет игры');
+
+      const view = new DataView(raw.buffer, raw.byteOffset, raw.byteLength);
+      const iterations = view.getUint32(4, false);
+      const salt = raw.subarray(8, 24);
+      const iv = raw.subarray(24, 36);
+      const ct = raw.subarray(36);
+
+      const enc = new TextEncoder();
+      const normPw = typeof password.normalize === 'function' ? password.normalize('NFC') : password;
+      const keyMat = await crypto.subtle.importKey('raw', enc.encode(normPw), 'PBKDF2', false, ['deriveKey']);
+      const aesKey = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations, hash: 'SHA-256' },
+        keyMat,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt']
+      );
+
+      let plainBuf;
+      try {
+        plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, aesKey, ct);
+      } catch (_) {
+        const e = new Error('Неверный пароль. Попробуй ещё раз.');
+        e.isWrongPassword = true;
+        throw e;
+      }
+
+      const bundle = JSON.parse(new TextDecoder('utf-8').decode(plainBuf));
+      try { sessionStorage.setItem('sims_unlock_pw', password); } catch (_) {}
+
+      // Convert all decrypted sprites & portraits to fast local Blob URLs
+      const assetMap = {};
+      for (const [relPath, entry] of Object.entries(bundle.assets)) {
+        const bin = atob(entry.b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        assetMap[relPath] = URL.createObjectURL(new Blob([bytes], { type: entry.mime }));
+      }
+      window.__SIMS_ASSETS__ = assetMap;
+
+      // Replace lock screen with full game DOM + CSS + JS
+      document.title = bundle.title || 'Москва вдвоём';
+      const oldStyle = document.getElementById('lock-style');
+      if (oldStyle) oldStyle.remove();
+
+      const styleEl = document.createElement('style');
+      styleEl.textContent = bundle.css;
+      document.head.appendChild(styleEl);
+
+      // Rewrite asset URLs inside initial HTML before mounting (zero broken <img> requests!)
+      let bodyHtml = bundle.bodyHtml;
+      for (const [relPath, blobUrl] of Object.entries(assetMap)) {
+        bodyHtml = bodyHtml.split('"' + relPath + '"').join('"' + blobUrl + '"');
+      }
+      document.body.innerHTML = bodyHtml;
+
+      // Execute game scripts in exact dependency order
+      for (const code of bundle.scripts) {
+        const s = document.createElement('script');
+        s.textContent = code;
+        document.body.appendChild(s);
+      }
+    }
+
+    async function tryUnlock(password, silent = false) {
+      if (!password) {
+        if (!silent) { errEl.textContent = 'Введи пароль'; pwEl.classList.add('bad'); pwEl.focus(); }
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Открываем мир…';
+      errEl.textContent = '';
+      try {
+        await decryptAndBoot(password);
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Войти';
+        if (!silent) {
+          errEl.textContent = err.message || 'Ошибка входа';
+          if (err.isWrongPassword) { pwEl.classList.add('bad'); pwEl.select(); pwEl.focus(); }
+        } else {
+          try { sessionStorage.removeItem('sims_unlock_pw'); } catch (_) {}
+        }
+      }
+    }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      tryUnlock(pwEl.value.trim(), false);
+    });
+
+    // Auto-unlock within the same browser tab session
+    try {
+      const saved = sessionStorage.getItem('sims_unlock_pw');
+      if (saved) tryUnlock(saved, true);
+    } catch (_) {}
+  })();
+  </script>
+</body>
+</html>

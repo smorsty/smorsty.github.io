@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#0d1118" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Sims · Закрытый доступ</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style id="lock-style">
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -86,6 +87,12 @@
       cursor: pointer; font-size: 16px;
     }
     .eye:hover { color: #fff; }
+    .remember-row {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin: -4px 0 14px; font-size: 13px; color: rgba(230, 236, 248, 0.78);
+      cursor: pointer;
+    }
+    .remember-row input { width: 16px; height: 16px; accent-color: #36d464; cursor: pointer; }
     .btn {
       width: 100%; height: 48px; border: 0; border-radius: 13px;
       background: linear-gradient(135deg, #52eb7d, #1eb84c);
@@ -117,6 +124,10 @@
         <input id="pw" type="password" placeholder="Пароль" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" autofocus />
         <button type="button" class="eye" id="toggle-eye" aria-label="Показать пароль">👁</button>
       </div>
+      <label class="remember-row">
+        <input id="remember-pw" type="checkbox" checked />
+        <span>Запомнить на этом устройстве</span>
+      </label>
       <button type="submit" class="btn" id="submit-btn">Войти</button>
       <p class="err" id="err"></p>
       <p class="foot">Зашифровано AES-256-GCM · расшифровывается локально в браузере</p>
@@ -125,8 +136,19 @@
 
   <script>
   (function () {
+    // Immediately configure Telegram Mini App chrome on the lock screen (zero flash / zero accidental swipe-close!)
+    const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+    if (tg) {
+      try { tg.ready(); } catch (_) {}
+      try { tg.expand(); } catch (_) {}
+      try { if (typeof tg.disableVerticalSwipes === 'function') tg.disableVerticalSwipes(); } catch (_) {}
+      try { if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#0d1118'); } catch (_) {}
+      try { if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#0d1118'); } catch (_) {}
+    }
+
     const form = document.getElementById('unlock-form');
     const pwEl = document.getElementById('pw');
+    const remEl = document.getElementById('remember-pw');
     const btn = document.getElementById('submit-btn');
     const errEl = document.getElementById('err');
     const eyeBtn = document.getElementById('toggle-eye');
@@ -181,7 +203,12 @@
       }
 
       const bundle = JSON.parse(new TextDecoder('utf-8').decode(plainBuf));
-      try { sessionStorage.setItem('sims_unlock_pw', password); } catch (_) {}
+      try {
+        sessionStorage.setItem('sims_unlock_pw', password);
+        if (remEl && remEl.checked) localStorage.setItem('sims_unlock_pw_saved', password);
+        else localStorage.removeItem('sims_unlock_pw_saved');
+      } catch (_) {}
+      if (tg && tg.HapticFeedback) { try { tg.HapticFeedback.notificationOccurred('success'); } catch (_) {} }
 
       // Convert all decrypted sprites & portraits to fast local Blob URLs
       const assetMap = {};
@@ -231,10 +258,14 @@
         btn.disabled = false;
         btn.textContent = 'Войти';
         if (!silent) {
+          if (tg && tg.HapticFeedback) { try { tg.HapticFeedback.notificationOccurred('error'); } catch (_) {} }
           errEl.textContent = err.message || 'Ошибка входа';
           if (err.isWrongPassword) { pwEl.classList.add('bad'); pwEl.select(); pwEl.focus(); }
         } else {
-          try { sessionStorage.removeItem('sims_unlock_pw'); } catch (_) {}
+          try {
+            sessionStorage.removeItem('sims_unlock_pw');
+            localStorage.removeItem('sims_unlock_pw_saved');
+          } catch (_) {}
         }
       }
     }
@@ -244,9 +275,9 @@
       tryUnlock(pwEl.value.trim(), false);
     });
 
-    // Auto-unlock within the same browser tab session
+    // Auto-unlock from saved password (especially convenient when reopening inside Telegram Mini App!)
     try {
-      const saved = sessionStorage.getItem('sims_unlock_pw');
+      const saved = sessionStorage.getItem('sims_unlock_pw') || localStorage.getItem('sims_unlock_pw_saved');
       if (saved) tryUnlock(saved, true);
     } catch (_) {}
   })();

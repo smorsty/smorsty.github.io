@@ -166,7 +166,7 @@
 
     async function fetchPayload(onProgress) {
       if (payloadCache) return payloadCache;
-      const res = await fetch('./payload.enc', { cache: 'default' });
+      const res = await fetch('./payload.enc?v=9231001ccb', { cache: 'default' });
       if (!res.ok) throw new Error('Не удалось загрузить файл мира');
       const total = Number(res.headers.get('content-length')) || 0;
       if (res.body && total > 0 && typeof res.body.getReader === 'function') {
